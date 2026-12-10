@@ -7,8 +7,6 @@
 
 using System.Runtime.CompilerServices;
 
-using TedToolkit.Refly;
-
 namespace TedToolkit.Scopes;
 
 /// <summary>
@@ -20,7 +18,7 @@ public readonly record struct ValueScope<TScope> : IDisposable
     where TScope : struct, IScope
 {
 #pragma warning disable S2743
-    private static readonly AsyncLocal<Ref<TScope>?> _current = new();
+    private static readonly AsyncLocal<StrongBox<TScope>?> _current = new();
 #pragma warning restore S2743
 
     /// <summary>
@@ -49,7 +47,7 @@ public readonly record struct ValueScope<TScope> : IDisposable
         }
     }
 
-    private readonly Ref<TScope>? _previousNode;
+    private readonly StrongBox<TScope>? _previousNode;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ValueScope{TScope}"/> struct.
@@ -58,7 +56,7 @@ public readonly record struct ValueScope<TScope> : IDisposable
     public ValueScope(scoped in TScope value)
     {
         _previousNode = _current.Value;
-        var scope = new Ref<TScope>(in value);
+        var scope = new StrongBox<TScope>(value);
         scope.Value.OnEntry();
         _current.Value = scope;
     }
