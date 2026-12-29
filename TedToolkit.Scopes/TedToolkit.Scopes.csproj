@@ -6,8 +6,9 @@
     <TargetFrameworks>$(TargetFrameworks);net11.0</TargetFrameworks>
   </PropertyGroup>
   <PropertyGroup>
-    <Title>Scopes</Title>
-    <Description>The Scopes.</Description>
+    <Title>TedToolkit.Scopes</Title>
+    <Description>Lightweight, high-performance ambient context scopes for sync and async .NET call chains (Scope&lt;T&gt;, FastScope&lt;T&gt;, ValueScope&lt;T&gt;) with bundled Roslyn analyzers.</Description>
+    <PackageTags>scope;ambient-context;asynclocal;ref-struct;zero-allocation;roslyn</PackageTags>
     <NoWarn>$(NoWarn);CA1000</NoWarn>
     <IsAotCompatible Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">true</IsAotCompatible>
   </PropertyGroup>
