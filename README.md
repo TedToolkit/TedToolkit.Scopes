@@ -200,4 +200,4 @@ Both diagnostics include automatic code fixes.
 
 ## License
 
-This project is licensed under the [LGPL-3.0](COPYING.LESSER).
+This project is licensed under the [MIT](LICENSE).

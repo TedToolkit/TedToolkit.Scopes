@@ -70,4 +70,4 @@ Both include automatic code fixes.
 
 ## License
 
-[LGPL-3.0](https://github.com/TedToolkit/TedToolkit.Scopes/blob/development/COPYING.LESSER)
+[MIT](https://github.com/TedToolkit/TedToolkit.Hexa.Raii/blob/development/LICENSE)
